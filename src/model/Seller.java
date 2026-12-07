@@ -2,13 +2,13 @@ package model;
 
 public class Seller {
     private int sellerId;
-    private String firstName, lastName, emailAddress, street, city, province, postalCode;
+    private String firstName, lastName, emailAddress, street, city, province, postalCode, contactNumber;
 
     public Seller() {
     }
 
     public Seller(int sellerId, String firstName, String lastName, String emailAddress,
-                  String street, String city, String province, String postalCode) {
+                  String street, String city, String province, String postalCode, String contactNumber) {
         this.sellerId = sellerId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -17,6 +17,7 @@ public class Seller {
         this.city = city;
         this.province = province;
         this.postalCode = postalCode;
+        this.contactNumber = contactNumber;
     }
 
     public int getSellerId() {
@@ -83,11 +84,20 @@ public class Seller {
         this.postalCode = postalCode;
     }
 
+    public String getContactNumber() {
+        return contactNumber;
+    }
+
+    public void setContactNumber(String contactNumber) {
+        this.contactNumber = contactNumber;
+    }
+
     public static String[] headers() {
-        return new String[]{"ID", "First Name", "Last Name", "Email", "Street", "City", "Province", "Postal"};
+        return new String[]{"ID", "First Name", "Last Name", "Email", "Street", "City", "Province", "Postal", "Contact"};
     }
 
     public String[] toRow() {
-        return new String[]{String.valueOf(sellerId), firstName, lastName, emailAddress, street, city, province, postalCode};
+        return new String[]{String.valueOf(sellerId), firstName, lastName, emailAddress, street, city,
+                province, postalCode, contactNumber};
     }
 }

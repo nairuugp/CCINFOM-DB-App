@@ -11,27 +11,28 @@ public class SellerDAO {
     private Seller map(ResultSet rs) throws SQLException {
         return new Seller(rs.getInt("seller_ID"), rs.getString("first_name"), rs.getString("last_name"),
                 rs.getString("email_address"), rs.getString("street"), rs.getString("city"),
-                rs.getString("province"), rs.getString("postal_code"));
+                rs.getString("province"), rs.getString("postal_code"), rs.getString("contact_number"));
     }
 
     public boolean insert(Seller s) {
-        String sql = "INSERT INTO Seller (first_name,last_name,email_address,street,city,province,postal_code) VALUES (?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO Seller (first_name,last_name,email_address,contact_number,date_registered,street,city,province,postal_code) VALUES (?,?,?,?,CURDATE(),?,?,?,?)";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, s.getFirstName());
             ps.setString(2, s.getLastName());
             ps.setString(3, s.getEmailAddress());
-            ps.setString(4, s.getStreet());
-            ps.setString(5, s.getCity());
-            ps.setString(6, s.getProvince());
-            ps.setString(7, s.getPostalCode());
+            ps.setString(4, s.getContactNumber());
+            ps.setString(5, s.getStreet());
+            ps.setString(6, s.getCity());
+            ps.setString(7, s.getProvince());
+            ps.setString(8, s.getPostalCode());
             ps.executeUpdate();
             try (ResultSet k = ps.getGeneratedKeys()) {
                 if (k.next()) s.setSellerId(k.getInt(1));
             }
             return true;
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -43,7 +44,7 @@ public class SellerDAO {
              ResultSet rs = st.executeQuery("SELECT * FROM Seller ORDER BY seller_ID")) {
             while (rs.next()) list.add(map(rs));
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return list;
     }
@@ -56,25 +57,26 @@ public class SellerDAO {
                 if (rs.next()) return map(rs);
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return null;
     }
 
     public boolean update(Seller s) {
-        String sql = "UPDATE Seller SET first_name=?,last_name=?,email_address=?,street=?,city=?,province=?,postal_code=? WHERE seller_ID=?";
+        String sql = "UPDATE Seller SET first_name=?,last_name=?,email_address=?,contact_number=?,street=?,city=?,province=?,postal_code=? WHERE seller_ID=?";
         try (Connection c = DBConnection.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, s.getFirstName());
             ps.setString(2, s.getLastName());
             ps.setString(3, s.getEmailAddress());
-            ps.setString(4, s.getStreet());
-            ps.setString(5, s.getCity());
-            ps.setString(6, s.getProvince());
-            ps.setString(7, s.getPostalCode());
-            ps.setInt(8, s.getSellerId());
+            ps.setString(4, s.getContactNumber());
+            ps.setString(5, s.getStreet());
+            ps.setString(6, s.getCity());
+            ps.setString(7, s.getProvince());
+            ps.setString(8, s.getPostalCode());
+            ps.setInt(9, s.getSellerId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -85,7 +87,7 @@ public class SellerDAO {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Cannot delete (the seller may still have clothing items): " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }

@@ -16,6 +16,7 @@ public class SellerPanel extends CrudPanel {
     private final JTextField city = new JTextField(14);
     private final JTextField province = new JTextField(14);
     private final JTextField postalCode = new JTextField(14);
+    private final JTextField contact = new JTextField(14);
 
     public SellerPanel() {
         super(Seller.headers());
@@ -26,6 +27,7 @@ public class SellerPanel extends CrudPanel {
         addField("City", city);
         addField("Province", province);
         addField("Postal code", postalCode);
+        addField("Contact number", contact);
         refresh();
     }
 
@@ -47,6 +49,7 @@ public class SellerPanel extends CrudPanel {
         city.setText(cell(row, 5));
         province.setText(cell(row, 6));
         postalCode.setText(cell(row, 7));
+        contact.setText(cell(row, 8));
     }
 
     private Seller readForm() {
@@ -58,12 +61,13 @@ public class SellerPanel extends CrudPanel {
         s.setCity(city.getText().trim());
         s.setProvince(province.getText().trim());
         s.setPostalCode(postalCode.getText().trim());
+        s.setContactNumber(contact.getText().trim());
         return s;
     }
 
     @Override
     protected void onAdd() {
-        if (!filled(firstName, lastName, email, street, city, province, postalCode)) {
+        if (!filled(firstName, lastName, email, street, city, province, postalCode, contact)) {
             return;
         }
         Seller s = readForm();
@@ -77,7 +81,7 @@ public class SellerPanel extends CrudPanel {
 
     @Override
     protected void onUpdate() {
-        if (!filled(firstName, lastName, email, street, city, province, postalCode)) {
+        if (!filled(firstName, lastName, email, street, city, province, postalCode, contact)) {
             return;
         }
         Seller s = readForm();
@@ -107,5 +111,6 @@ public class SellerPanel extends CrudPanel {
         city.setText("");
         province.setText("");
         postalCode.setText("");
+        contact.setText("");
     }
 }
