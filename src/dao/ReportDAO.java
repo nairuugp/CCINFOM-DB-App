@@ -47,7 +47,7 @@ public class ReportDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return rows;
     }

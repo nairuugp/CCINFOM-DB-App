@@ -21,6 +21,7 @@ import javax.swing.table.DefaultTableModel;
 public class ReportPanel extends JPanel implements Refreshable {
 
     private final ReportDAO dao = new ReportDAO();
+    private boolean generated = false;
 
     private final JComboBox<String> reportType = new JComboBox<>(new String[]{
         "Monthly Sales by Seller", "Monthly Sales by Category"});
@@ -74,10 +75,13 @@ public class ReportPanel extends JPanel implements Refreshable {
 
     @Override
     public void refresh() {
-        // reports are only generated when the user clicks Generate
+        if (generated) {
+            generate();   // re-run so the table never shows old numbers
+        }
     }
 
     private void generate() {
+        generated = true;
         int m = month.getSelectedIndex() + 1;
         int y = (Integer) year.getValue();
         boolean bySeller = reportType.getSelectedIndex() == 0;

@@ -34,7 +34,7 @@ public class ClothingItemDAO {
             }
             return true;
         } catch (SQLException e) {
-            System.out.println("Error (check that the seller and category IDs exist): " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -46,7 +46,7 @@ public class ClothingItemDAO {
              ResultSet rs = st.executeQuery("SELECT * FROM Clothing_Item ORDER BY item_ID")) {
             while (rs.next()) list.add(map(rs));
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return list;
     }
@@ -59,7 +59,7 @@ public class ClothingItemDAO {
              ResultSet rs = st.executeQuery("SELECT * FROM Clothing_Item WHERE Item_status='Available' ORDER BY item_ID")) {
             while (rs.next()) list.add(map(rs));
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return list;
     }
@@ -72,7 +72,7 @@ public class ClothingItemDAO {
                 if (rs.next()) return map(rs);
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return null;
     }
@@ -91,7 +91,7 @@ public class ClothingItemDAO {
             ps.setInt(9, it.getItemId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -102,7 +102,7 @@ public class ClothingItemDAO {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Cannot delete (the item may have a transaction): " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }

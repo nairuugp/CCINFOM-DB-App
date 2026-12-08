@@ -25,7 +25,7 @@ public class CategoryDAO {
             }
             return true;
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -37,7 +37,7 @@ public class CategoryDAO {
              ResultSet rs = st.executeQuery("SELECT * FROM Category ORDER BY category_ID")) {
             while (rs.next()) list.add(map(rs));
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return list;
     }
@@ -50,7 +50,7 @@ public class CategoryDAO {
                 if (rs.next()) return map(rs);
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return null;
     }
@@ -63,7 +63,7 @@ public class CategoryDAO {
             ps.setInt(3, cat.getCategoryId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -74,7 +74,7 @@ public class CategoryDAO {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Cannot delete (the category may still have clothing items): " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }

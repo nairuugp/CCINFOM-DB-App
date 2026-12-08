@@ -15,15 +15,8 @@ public class SaleTransactionDAO {
                 rs.getBigDecimal("total_amount"), rs.getString("payment_status"), rs.getString("payment_method"));
     }
 
-    private String itemStatusFor(String paymentStatus) {
-        switch (paymentStatus) {
-            case "Paid":
-                return "Sold";
-            case "Pending":
-                return "Reserved";
-            default:
-                return "Available";
-        }
+        private String itemStatusFor(String paymentStatus) {
+        return paymentStatus.equals("Paid") ? "Sold" : "Reserved";
     }
 
     private void setItemStatus(Connection c, int itemId, String status) throws SQLException {
@@ -74,11 +67,11 @@ public class SaleTransactionDAO {
                 return true;
             } catch (SQLException e) {
                 c.rollback();
-                System.out.println("Error (check that the customer and item IDs exist): " + e.getMessage());
+                DBConnection.report(e);
                 return false;
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -90,7 +83,7 @@ public class SaleTransactionDAO {
              ResultSet rs = st.executeQuery("SELECT * FROM Sale_Transaction ORDER BY transaction_ID")) {
             while (rs.next()) list.add(map(rs));
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return list;
     }
@@ -103,7 +96,7 @@ public class SaleTransactionDAO {
                 if (rs.next()) return map(rs);
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
         }
         return null;
     }
@@ -131,11 +124,11 @@ public class SaleTransactionDAO {
                 return true;
             } catch (SQLException e) {
                 c.rollback();
-                System.out.println("Error: " + e.getMessage());
+                DBConnection.report(e);
                 return false;
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }
@@ -156,11 +149,11 @@ public class SaleTransactionDAO {
                 return true;
             } catch (SQLException e) {
                 c.rollback();
-                System.out.println("Error: " + e.getMessage());
+                DBConnection.report(e);
                 return false;
             }
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            DBConnection.report(e);
             return false;
         }
     }

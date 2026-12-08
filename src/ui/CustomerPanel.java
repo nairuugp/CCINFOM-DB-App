@@ -17,6 +17,7 @@ public class CustomerPanel extends CrudPanel {
     private final JTextField city = new JTextField(14);
     private final JTextField province = new JTextField(14);
     private final JTextField postalCode = new JTextField(14);
+    private final JTextField contact = new JTextField(14);
 
     public CustomerPanel() {
         super(Customer.headers());
@@ -27,6 +28,7 @@ public class CustomerPanel extends CrudPanel {
         addField("City", city);
         addField("Province", province);
         addField("Postal code", postalCode);
+        addField("Contact number", contact);
         refresh();
     }
 
@@ -48,6 +50,7 @@ public class CustomerPanel extends CrudPanel {
         city.setText(cell(row, 5));
         province.setText(cell(row, 6));
         postalCode.setText(cell(row, 7));
+        contact.setText(cell(row, 9));   // column 8 is "Registered"
     }
 
     private Customer readForm() {
@@ -59,13 +62,14 @@ public class CustomerPanel extends CrudPanel {
         c.setCity(city.getText().trim());
         c.setProvince(province.getText().trim());
         c.setPostalCode(postalCode.getText().trim());
+        c.setContactNumber(contact.getText().trim());
         c.setDateRegistered(LocalDate.now());
         return c;
     }
 
     @Override
     protected void onAdd() {
-        if (!filled(firstName, lastName, email, street, city, province, postalCode)) {
+        if (!filled(firstName, lastName, email, street, city, province, postalCode, contact)) {
             return;
         }
         Customer c = readForm();
@@ -79,7 +83,7 @@ public class CustomerPanel extends CrudPanel {
 
     @Override
     protected void onUpdate() {
-        if (!filled(firstName, lastName, email, street, city, province, postalCode)) {
+        if (!filled(firstName, lastName, email, street, city, province, postalCode, contact)) {
             return;
         }
         Customer c = readForm();
@@ -109,5 +113,6 @@ public class CustomerPanel extends CrudPanel {
         city.setText("");
         province.setText("");
         postalCode.setText("");
+        contact.setText("");
     }
 }
